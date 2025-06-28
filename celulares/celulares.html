@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPhone Store - Tu Tienda de Confianza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-color: #2563eb;      /* Azul principal */
+            --secondary-color: #1d4ed8;    /* Azul oscuro */
+            --accent-color: #3b82f6;       /* Azul claro */
+            --highlight-color: #60a5fa;    /* Azul más claro */
+            --background-light: #f8fafc;   /* Fondo claro */
+            --text-primary: #1e293b;       /* Texto principal */
+            --text-secondary: #475569;     /* Texto secundario */
+            --success-color: #22c55e;      /* Verde para éxito */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--background-light);
+        }
+
+        .hero-section {
+            height: 90vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                       0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .floating-phone {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.1),
+                       0 10px 10px -5px rgba(37, 99, 235, 0.04);
+            border-color: var(--primary-color);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .phone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .specs-list li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .specs-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+        }
+
+        .carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Fijo -->
+    <nav class="nav-fixed">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold gradient-text">
+                    SmartPhone Store
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Productos</a>
+                    <a href="#servicios" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Servicios</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">
+                        Descubre la Nueva Generación de Smartphones
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Encuentra los últimos modelos y las mejores ofertas en tecnología móvil
+                    </p>
+                    <a href="#productos" class="btn-primary inline-block px-8 py-4 rounded-full text-white font-semibold">
+                        Ver Catálogo
+                    </a>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500" 
+                         alt="Smartphone Latest" 
+                         class="floating-phone w-full max-w-md mx-auto rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section id="productos" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 gradient-text" data-aos="fade-up">
+                Productos Destacados
+            </h2>
+            
+            <div class="phone-grid">
+                <!-- Producto 1 -->
+                <div class="product-card" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500" 
+                         alt="iPhone 13" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">iPhone 13 Pro</h3>
+                        <p class="text-gray-600 mb-4">El poder de la fotografía profesional en tus manos</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>Pantalla Super Retina XDR</li>
+                            <li>Chip A15 Bionic</li>
+                            <li>Sistema Pro de cámaras</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?w=500" 
+                         alt="Samsung S21" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Samsung Galaxy S21</h3>
+                        <p class="text-gray-600 mb-4">Diseño épico, rendimiento extraordinario</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>Pantalla Dynamic AMOLED</li>
+                            <li>Procesador Exynos 2100</li>
+                            <li>Cámara de 108MP</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500" 
+                         alt="Xiaomi Mi 11" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Xiaomi Mi 11</h3>
+                        <p class="text-gray-600 mb-4">Potencia y elegancia a tu alcance</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>Snapdragon 888</li>
+                            <li>Carga rápida 120W</li>
+                            <li>Pantalla 120Hz</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 gradient-text" data-aos="fade-up">
+                Nuestros Servicios
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Servicio 1 -->
+                <div class="feature-card p-8" data-aos="fade-up">
+                    <div class="text-4xl mb-6">🛠️</div>
+                    <h3 class="text-xl font-bold mb-4">Reparación Express</h3>
+                    <p class="text-gray-600">Servicio técnico especializado con garantía de reparación</p>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="feature-card p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl mb-6">🔄</div>
+                    <h3 class="text-xl font-bold mb-4">Plan Renovación</h3>
+                    <p class="text-gray-600">Cambia tu dispositivo antiguo por uno nuevo con descuento</p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="feature-card p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl mb-6">🛡️</div>
+                    <h3 class="text-xl font-bold mb-4">Protección Total</h3>
+                    <p class="text-gray-600">Seguros y garantías extendidas para tu tranquilidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-gray-900 text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">SmartPhone Store</h3>
+                    <p class="text-gray-400">Tu tienda de confianza en tecnología móvil</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-400 hover:text-white">Productos</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-white">Servicios</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Contacto</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li>📧 info@smartphonestore.com</li>
+                        <li>📱 +1234567890</li>
+                        <li>📍 Calle Principal #123</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Síguenos</h4>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-3xl hover:text-[var(--primary-color)]">📱</a>
+                        <a href="#" class="text-3xl hover:text-[var(--primary-color)]">💬</a>
+                        <a href="#" class="text-3xl hover:text-[var(--primary-color)]">📸</a>
+                        <a href="#" class="text-3xl hover:text-[var(--primary-color)]">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 SmartPhone Store. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-fixed');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animación de productos al hacer hover
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

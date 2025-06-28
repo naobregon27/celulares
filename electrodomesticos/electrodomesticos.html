@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroHogar - Tu Tienda de Electrodomésticos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-color: #0f766e;      /* Verde azulado principal */
+            --secondary-color: #0d9488;    /* Verde azulado medio */
+            --accent-color: #14b8a6;       /* Verde azulado claro */
+            --highlight-color: #2dd4bf;    /* Verde azulado brillante */
+            --background-light: #f0fdfa;   /* Fondo muy claro */
+            --text-primary: #134e4a;       /* Texto principal */
+            --text-secondary: #115e59;     /* Texto secundario */
+            --success-color: #059669;      /* Verde éxito */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--background-light);
+        }
+
+        .hero-section {
+            height: 90vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        }
+
+        .nav-fixed {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 118, 110, 0.1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(15, 118, 110, 0.1),
+                transparent
+            );
+            transform: translateY(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover::before {
+            transform: translateY(100%);
+        }
+
+        .floating-appliance {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(15, 118, 110, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(15, 118, 110, 0.1),
+                       0 10px 10px -5px rgba(15, 118, 110, 0.04);
+            border-color: var(--primary-color);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 118, 110, 0.2);
+        }
+
+        .appliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .specs-list li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .specs-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+        }
+
+        .about-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(15, 118, 110, 0.05) 0%, transparent 100%);
+            z-index: -1;
+        }
+
+        /* Nuevos estilos para el diseño único */
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 100% 100%, var(--primary-color) 0, transparent 40%),
+                radial-gradient(circle at 0% 0%, var(--accent-color) 0, transparent 40%);
+            background-size: 100% 100%;
+            background-position: center;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            box-shadow: 
+                0 20px 40px rgba(15, 118, 110, 0.1),
+                0 10px 20px rgba(15, 118, 110, 0.05);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 0.5rem;
+            background: rgba(15, 118, 110, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            padding: 0 0.5rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-group input:focus ~ label,
+        .input-group input:not(:placeholder-shown) ~ label,
+        .input-group textarea:focus ~ label,
+        .input-group textarea:not(:placeholder-shown) ~ label {
+            top: 0;
+            transform: translateY(-50%) scale(0.9);
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .wave-divider {
+            position: relative;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        .wave-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230f766e' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Fijo -->
+    <nav class="nav-fixed">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold gradient-text">
+                    ElectroHogar
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Productos</a>
+                    <a href="#nosotros" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Nosotros</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-[var(--primary-color)] transition duration-300">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text">
+                        Tecnología para tu Hogar
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Descubre nuestra selección de electrodomésticos de última generación para hacer tu vida más fácil
+                    </p>
+                    <a href="#productos" class="btn-primary inline-block px-8 py-4 rounded-full text-white font-semibold">
+                        Ver Catálogo
+                    </a>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" 
+                         alt="Electrodomésticos Modernos" 
+                         class="floating-appliance w-full max-w-md mx-auto rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuevo diseño para la sección de productos -->
+    <section id="productos" class="py-24 bg-gradient-to-br from-teal-50 to-white relative">
+        <div class="wave-divider absolute top-0 left-0 right-0"></div>
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 gradient-text" data-aos="fade-up">
+                Productos Destacados
+            </h2>
+            
+            <div class="appliance-grid">
+                <!-- Producto 1 -->
+                <div class="product-card" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500" 
+                         alt="Nevera Inteligente" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Nevera Smart Cooling Pro</h3>
+                        <p class="text-gray-600 mb-4">Tecnología de enfriamiento inteligente y ahorro energético</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>Sistema No Frost</li>
+                            <li>Panel digital</li>
+                            <li>Conexión WiFi</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500" 
+                         alt="Lavadora Inteligente" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lavadora EcoWash Plus</h3>
+                        <p class="text-gray-600 mb-4">Lavado eficiente con tecnología eco-friendly</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>15kg de capacidad</li>
+                            <li>Sistema EcoSave</li>
+                            <li>Control por app</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=500" 
+                         alt="Horno Eléctrico" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Horno Smart Cook</h3>
+                        <p class="text-gray-600 mb-4">Cocina inteligente con precisión profesional</p>
+                        <ul class="specs-list space-y-2 mb-6">
+                            <li>Pantalla táctil</li>
+                            <li>Recetas pre-programadas</li>
+                            <li>Control de temperatura</li>
+                        </ul>
+                        <button class="w-full btn-primary py-3 rounded-lg text-white font-semibold">
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wave-divider absolute bottom-0 left-0 right-0 transform rotate-180"></div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="nosotros" class="py-24 about-section">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 gradient-text" data-aos="fade-up">
+                Nuestra Historia
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=500" 
+                         alt="Nuestro Local" 
+                         class="rounded-3xl shadow-2xl">
+                </div>
+                <div data-aos="fade-left" class="space-y-6">
+                    <p class="text-lg text-gray-600">
+                        Con más de 20 años de experiencia, en ElectroHogar nos dedicamos a brindar las mejores soluciones en electrodomésticos para tu hogar.
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        Nuestro compromiso es ofrecer productos de alta calidad, con la mejor tecnología y el mejor servicio post-venta del mercado.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text">20+</div>
+                            <p class="text-gray-600">Años de Experiencia</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold gradient-text">10k+</div>
+                            <p class="text-gray-600">Clientes Satisfechos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nueva sección de contacto con formulario -->
+    <section id="contacto" class="py-24 hero-pattern">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-6 gradient-text">Contáctanos</h2>
+                    <p class="text-lg text-gray-600 mb-8">
+                        ¿Tienes alguna pregunta? Estamos aquí para ayudarte. Completa el formulario y nos pondremos en contacto contigo lo antes posible.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl text-teal-600">📍</div>
+                            <p>Av. Principal #456, Ciudad</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl text-teal-600">📱</div>
+                            <p>+1234567890</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-2xl text-teal-600">📧</div>
+                            <p>info@electrohogar.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form p-8" data-aos="fade-left">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="input-group">
+                            <input type="text" id="nombre" placeholder=" " required>
+                            <label for="nombre">Nombre Completo</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <label for="email">Correo Electrónico</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="telefono" placeholder=" " required>
+                            <label for="telefono">Teléfono</label>
+                        </div>
+                        <div class="input-group">
+                            <select id="asunto" class="w-full p-4 rounded-lg bg-teal-50 border-2 border-transparent focus:border-teal-600 transition-all">
+                                <option value="">Selecciona un asunto</option>
+                                <option value="consulta">Consulta de Productos</option>
+                                <option value="servicio">Servicio Técnico</option>
+                                <option value="reclamo">Reclamos</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="mensaje" rows="4" placeholder=" " required></textarea>
+                            <label for="mensaje">Mensaje</label>
+                        </div>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-lg text-white font-semibold hover:shadow-lg transition-all">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer con nuevo diseño -->
+    <footer class="bg-gray-900 text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 gradient-text">ElectroHogar</h3>
+                    <p class="text-gray-400">Transformando hogares con tecnología de vanguardia</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-400 hover:text-white transition-colors">Productos</a></li>
+                        <li><a href="#nosotros" class="text-gray-400 hover:text-white transition-colors">Nosotros</a></li>
+                        <li><a href="#contacto" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Horario de Atención</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li>Lunes a Viernes: 9:00 - 20:00</li>
+                        <li>Sábados: 10:00 - 18:00</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6">Síguenos</h4>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-3xl hover:text-[var(--accent-color)] transition-colors">📱</a>
+                        <a href="#" class="text-3xl hover:text-[var(--accent-color)] transition-colors">💬</a>
+                        <a href="#" class="text-3xl hover:text-[var(--accent-color)] transition-colors">📸</a>
+                        <a href="#" class="text-3xl hover:text-[var(--accent-color)] transition-colors">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 ElectroHogar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-fixed');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animación de productos al hover
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Nuevo script para el formulario
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Aquí puedes agregar la lógica para enviar el formulario
+            alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.');
+            this.reset();
+        });
+
+        // Animación para las etiquetas del formulario
+        document.querySelectorAll('.input-group input, .input-group textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

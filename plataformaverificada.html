@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Verificada - Meta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-color: #2B1B44;      /* Violeta oscuro principal */
+            --secondary-color: #553D67;    /* Violeta medio */
+            --accent-color: #8B4C70;       /* Violeta rosado */
+            --highlight-color: #9A6B83;    /* Violeta rosado claro */
+            --dark-color: #1A0F2B;         /* Violeta muy oscuro */
+            --background-light: #1E1E2E;   /* Fondo oscuro con tinte violeta */
+            --text-primary: #FFFFFF;       /* Texto principal */
+            --text-secondary: #E0E0E0;     /* Texto secundario */
+            --text-light: #CCCCCC;         /* Texto claro */
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            background-color: #1E1E2E;
+            background-image: 
+                linear-gradient(45deg, rgba(43, 27, 68, 0.1) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(43, 27, 68, 0.1) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(43, 27, 68, 0.1) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(43, 27, 68, 0.1) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .hero-section {
+            height: 90vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(43, 27, 68, 0.75), rgba(26, 15, 43, 0.85));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-fixed {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(139, 76, 112, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 1rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-color), var(--highlight-color));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 76, 112, 0.2);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 76, 112, 0.3);
+        }
+
+        .logo-container {
+            position: relative;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, rgba(139, 76, 112, 0.1), rgba(154, 107, 131, 0.1));
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 76, 112, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-scrolled .logo {
+            background: linear-gradient(135deg, rgba(139, 76, 112, 0.15), rgba(85, 61, 103, 0.15));
+        }
+
+        .service-card {
+            border: 1px solid rgba(85, 61, 103, 0.1);
+            background: rgba(30, 30, 46, 0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent 70%);
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            box-shadow: 
+                0 20px 40px rgba(139, 76, 112, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            transform: translateY(-10px) rotateX(5deg);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        .service-card:hover .chip-icon {
+            animation: chipBounce 1s ease-in-out infinite;
+        }
+
+        .service-card:hover h3 {
+            animation: neonPulse 2s infinite;
+            color: var(--gold);
+        }
+
+        .image-hover {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255, 215, 0, 0) 0%,
+                rgba(255, 215, 0, 0.3) 50%,
+                rgba(255, 215, 0, 0) 100%);
+            opacity: 0;
+            transition: all 0.6s ease;
+            transform: translateX(-100%) rotate(45deg);
+        }
+
+        .image-hover:hover::after {
+            opacity: 1;
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        .image-hover img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-hover:hover img {
+            transform: scale(1.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: right;
+        }
+
+        .gradient-text:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .social-icon {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon:hover {
+            color: var(--highlight-color);
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(224, 164, 88, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .social-icon:hover::before {
+            width: 120%;
+            height: 120%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(43, 27, 68, 0.2);
+        }
+
+        .feature-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.2),
+                0 0 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent 0%,
+                rgba(255, 215, 0, 0.1) 50%,
+                transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.3),
+                0 0 50px rgba(255, 215, 0, 0.1);
+        }
+
+        .feature-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .feature-card:hover .chip-icon {
+            transform: scale(1.2) rotate(15deg);
+            filter: 
+                drop-shadow(0 0 10px rgba(255, 215, 0, 0.5))
+                drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            animation: chipBounce 1s ease-in-out infinite;
+        }
+
+        .chip-icon {
+            position: relative;
+            display: inline-block;
+            animation: floatingChips 3s ease-in-out infinite;
+            background: none;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card-animation {
+            animation: dealCards 0.5s ease-out forwards;
+        }
+
+        .slot-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slot-effect::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(255, 215, 0, 0.2),
+                transparent
+            );
+            animation: slotSpin 2s linear infinite;
+        }
+
+        .floating-chips {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            z-index: 1;
+            animation: floatingChips 3s ease-in-out infinite;
+        }
+
+        @keyframes floatingChips {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                box-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.5),
+                    0 0 20px rgba(255, 215, 0, 0.3),
+                    0 0 30px rgba(255, 215, 0, 0.2);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                box-shadow: 
+                    0 0 15px rgba(255, 215, 0, 0.6),
+                    0 0 25px rgba(255, 215, 0, 0.4),
+                    0 0 35px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        .casino-title {
+            color: #FFD700;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.2);
+            animation: neonPulse 2s infinite;
+        }
+
+        @keyframes neonPulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.5),
+                    0 0 20px rgba(255, 215, 0, 0.3),
+                    0 0 30px rgba(255, 215, 0, 0.2);
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px rgba(255, 215, 0, 0.6),
+                    0 0 25px rgba(255, 215, 0, 0.4),
+                    0 0 35px rgba(255, 215, 0, 0.3);
+            }
+        }
+
+        .neon-button {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            border: 2px solid var(--accent-color);
+            box-shadow: 
+                0 0 15px var(--accent-color),
+                0 0 25px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .neon-button:hover {
+            box-shadow: 
+                0 0 30px var(--accent-color),
+                0 0 50px rgba(255, 215, 0, 0.4);
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: neonShine 3s linear infinite;
+        }
+
+        @keyframes neonShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .rotating-card {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .rotating-card:hover {
+            transform: rotateY(180deg);
+        }
+
+        #servicios {
+            background: linear-gradient(to bottom,
+                #1E1E2E,
+                rgba(30, 30, 46, 0.95)
+            );
+            position: relative;
+        }
+
+        #servicios::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(139, 76, 112, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(85, 61, 103, 0.1) 0%, transparent 50%);
+        }
+
+        @keyframes dealerShuffle {
+            0% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-5px) rotate(-5deg); }
+            75% { transform: translateX(5px) rotate(5deg); }
+            100% { transform: translateX(0) rotate(0); }
+        }
+
+        @keyframes chipSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes casinoSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes chipBounce {
+            0%, 100% {
+                transform: translateY(0) scale(1.2);
+                background: none;
+            }
+            50% {
+                transform: translateY(-15px) scale(1.3) rotate(15deg);
+                background: none;
+            }
+        }
+
+        .service-card h3, .feature-card h3 {
+            color: #FFFFFF;
+            text-shadow: 0 0 10px #FFFFFF;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover h3, .feature-card:hover h3 {
+            color: #FFD700;
+            text-shadow: 
+                0 0 10px #FFD700,
+                0 0 20px #FFD700;
+            transform: scale(1.05);
+        }
+
+        .service-card p, .feature-card p {
+            color: #E0E0E0;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover p, .feature-card:hover p {
+            color: #FFFFFF;
+            text-shadow: 0 0 8px #FFFFFF;
+        }
+
+        .feature-card:hover .chip-icon {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+            animation: chipBounce 1s ease-in-out infinite;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Fijo con diseño expresivo -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#1A0F2B]/75 backdrop-blur-sm border-b border-[#FFD700]/20 shadow-lg shadow-[#FFD700]/10">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between py-4">
+                <div class="logo-container transform hover:scale-105 transition-all duration-300">
+                    <div class="text-2xl font-bold text-white relative group">
+                        <span class="relative z-10 bg-gradient-to-r from-[#FFD700] to-[#FFA500] bg-clip-text text-transparent">
+                            Plataforma Verificada
+                        </span>
+                        <span class="absolute inset-0 bg-gradient-to-r from-[#FFD700] to-[#FFA500] opacity-20 blur-lg group-hover:opacity-30 transition-opacity duration-300"></span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-white relative overflow-hidden group px-4 py-2">
+                        <span class="relative z-10">Inicio</span>
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#FFD700] to-[#FFA500] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                    <a href="#servicios" class="nav-link text-white relative overflow-hidden group px-4 py-2">
+                        <span class="relative z-10">Servicios</span>
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#FFD700] to-[#FFA500] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                    <a href="#ventajas" class="nav-link text-white relative overflow-hidden group px-4 py-2">
+                        <span class="relative z-10">Ventajas</span>
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#FFD700] to-[#FFA500] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
+                    </a>
+                    <a href="#contacto" class="relative px-6 py-3 font-bold text-white rounded-full group">
+                        <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-[#FFD700] to-[#FFA500] rounded-full animate-pulse"></span>
+                        <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-[#FFD700] to-[#FFA500] rounded-full blur-lg group-hover:opacity-75 transition-opacity duration-300"></span>
+                        <span class="relative">Contacto</span>
+                    </a>
+                </div>
+                <!-- Botón de menú móvil mejorado -->
+                <button class="md:hidden relative p-2 rounded-lg overflow-hidden group">
+                    <span class="absolute inset-0 bg-gradient-to-r from-[#FFD700] to-[#FFA500] opacity-75"></span>
+                    <span class="absolute inset-0 bg-gradient-to-r from-[#FFD700] to-[#FFA500] opacity-50 blur-lg group-hover:opacity-75 transition-opacity duration-300"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="relative z-10 h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section con Carrusel -->
+    <section id="inicio" class="hero-section flex items-center justify-center text-white relative">
+        <div class="carousel">
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=2070')"></div>
+            <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2070')"></div>
+            <div class="carousel-slide" style="background-image: url('https://media.lacapital.com.ar/p/fd6b1ae60221c6f28ee8f8955e9b7412/adjuntos/203/imagenes/101/187/0101187722/642x0/smart/casino-onlinepng.png')"></div>
+        </div>
+        
+        <div class="hero-content text-center" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 casino-title">Plataforma Verificada</h1>
+            <p class="text-xl md:text-2xl mb-12 text-gray-200">Tu destino confiable para juegos y entretenimiento en línea</p>
+            <a href="#contacto" class="neon-button inline-block px-8 py-4 rounded-full text-lg font-bold uppercase tracking-wider">
+                Comenzar Ahora
+            </a>
+        </div>
+
+        <!-- Fichas flotantes decorativas -->
+        <div class="floating-chips" style="top: 20%; left: 10%"></div>
+        <div class="floating-chips" style="top: 40%; right: 15%"></div>
+        <div class="floating-chips" style="bottom: 30%; left: 20%"></div>
+        <div class="floating-chips" style="bottom: 20%; right: 25%"></div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 casino-title" data-aos="fade-up">Nuestros Servicios</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Servicio 1 -->
+                <div class="service-card rounded-2xl overflow-hidden rotating-card" data-aos="fade-up">
+                    <div class="image-hover h-56">
+                        <img src="https://images.unsplash.com/photo-1605870445919-838d190e8e1b?w=500" alt="Casino en línea" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-[var(--primary-color)]">
+                            <span class="chip-icon mr-2">🎰</span>
+                            Casinos Verificados
+                        </h3>
+                        <p class="text-[var(--text-secondary)]">Accede a los mejores casinos en línea con garantía de seguridad y fair play.</p>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="service-card rounded-2xl overflow-hidden rotating-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="image-hover h-56">
+                        <img src="https://images.unsplash.com/photo-1634542984003-e0fb8e200e91?w=500" alt="Juegos en vivo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-[var(--primary-color)]">
+                            <span class="chip-icon mr-2">🎲</span>
+                            Juegos en Vivo
+                        </h3>
+                        <p class="text-[var(--text-secondary)]">Experimenta la emoción del casino en vivo con dealers profesionales.</p>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="service-card rounded-2xl overflow-hidden rotating-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="image-hover h-56">
+                        <img src="https://images.unsplash.com/photo-1518893883800-45cd0954574b?w=500" alt="Bonos exclusivos" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4 text-[var(--primary-color)]">
+                            <span class="chip-icon mr-2">💎</span>
+                            Bonos Exclusivos
+                        </h3>
+                        <p class="text-[var(--text-secondary)]">Obtén acceso a bonos y promociones especiales verificadas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventajas -->
+    <section id="ventajas" class="py-24 bg-[var(--background-light)] relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-20 casino-title" data-aos="fade-up">Ventajas de nuestra Plataforma</h2>
+            
+            <!-- Fichas flotantes decorativas -->
+            <div class="floating-chips" style="top: 15%; right: 10%"></div>
+            <div class="floating-chips" style="bottom: 25%; left: 15%"></div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Ventaja 1 -->
+                <div class="feature-card bg-[#1A0F2B]/80 p-8 rounded-2xl card-animation hover:shadow-2xl hover:shadow-yellow-400/20 transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-right">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-5xl">🔒</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Seguridad Garantizada</h3>
+                            <p class="text-gray-200">Todas nuestras plataformas están verificadas y cuentan con los más altos estándares de seguridad.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ventaja 2 -->
+                <div class="feature-card bg-[#1A0F2B]/80 p-8 rounded-2xl card-animation hover:shadow-2xl hover:shadow-yellow-400/20 transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-left">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-5xl">💎</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Juego Responsable</h3>
+                            <p class="text-gray-200">Promovemos prácticas de juego responsable y ofrecemos herramientas de control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ventaja 3 -->
+                <div class="feature-card bg-[#1A0F2B]/80 p-8 rounded-2xl card-animation hover:shadow-2xl hover:shadow-yellow-400/20 transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-right">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-5xl">🎮</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Variedad de Juegos</h3>
+                            <p class="text-gray-200">Accede a una amplia selección de juegos de los mejores proveedores.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ventaja 4 -->
+                <div class="feature-card bg-[#1A0F2B]/80 p-8 rounded-2xl card-animation hover:shadow-2xl hover:shadow-yellow-400/20 transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-left">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-5xl">💫</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-yellow-400">Seguridad Garantizada</h3>
+                            <p class="text-gray-200">Todas nuestras plataformas están verificadas y cuentan con los más altos estándares de seguridad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-[#1A0F2B] text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 casino-title">Plataforma Verificada</h3>
+                    <p class="text-gray-400">Tu destino confiable para el entretenimiento en línea seguro y verificado.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 casino-title">Enlaces Rápidos</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-yellow-400">Inicio</a></li>
+                        <li><a href="#servicios" class="text-gray-400 hover:text-yellow-400">Servicios</a></li>
+                        <li><a href="#ventajas" class="text-gray-400 hover:text-yellow-400">Ventajas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 casino-title">Contacto</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li>📧 contacto@plataformaverificada.com</li>
+                        <li>📱 +1234567890</li>
+                        <li>📍 Ubicación Central</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-6 casino-title">Síguenos</h4>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-3xl hover:text-yellow-400">📱</a>
+                        <a href="#" class="text-3xl hover:text-yellow-400">💬</a>
+                        <a href="#" class="text-3xl hover:text-yellow-400">📸</a>
+                        <a href="#" class="text-3xl hover:text-yellow-400">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-16 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Plataforma Verificada. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.nav-fixed');
+            if (window.scrollY > 100) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Carrusel mejorado
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            let currentSlide = 0;
+            const interval = 5000;
+
+            // Mostrar el primer slide inmediatamente
+            slides[0].classList.add('active');
+
+            function showSlide(index) {
+                // Ocultar todos los slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Mostrar el slide actual
+                slides[index].classList.add('active');
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            // Iniciar el carrusel
+            setInterval(nextSlide, interval);
+        });
+
+        // Animación de fichas flotantes
+        function createFloatingChips() {
+            const chips = document.querySelectorAll('.floating-chips');
+            chips.forEach(chip => {
+                const randomDelay = Math.random() * 2;
+                const randomDuration = 3 + Math.random() * 2;
+                chip.style.animation = `floatingChips ${randomDuration}s ease-in-out ${randomDelay}s infinite`;
+            });
+        }
+
+        // Efecto de cartas
+        function initializeCardAnimations() {
+            const cards = document.querySelectorAll('.card-animation');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        }
+
+        // Inicializar todas las animaciones cuando se carga la página
+        window.addEventListener('load', () => {
+            createFloatingChips();
+            initializeCardAnimations();
+        });
+    </script>
+</body>
+</html>
